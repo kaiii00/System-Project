@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Requests</title>
+</head>
+<body>
+<h2>My Requests</h2>
+
+<div th:if="${requests.empty}">
+    <p>You have not made any requests yet.</p>
+</div>
+
+<table border="1" th:if="${!requests.empty}">
+    <thead>
+    <tr>
+        <th>Material</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Requested At</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${requests}">
+        <td th:text="${r.material.name}"></td>
+        <td th:text="${r.quantity}"></td>
+        <td th:text="${r.status}"></td>
+        <td th:text="${#temporals.format(r.requestedAt, 'yyyy-MM-dd HH:mm')}"></td>
+
+    </tr>
+    </tbody>
+</table>
+
+<p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+</body>
+</html>

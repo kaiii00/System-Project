@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Admin Reports</title>
+</head>
+<body>
+<h2>Admin Reports</h2>
+
+<h3>Requests Summary</h3>
+<ul>
+  <li>Total Requests: <span th:text="${totalRequests}"></span></li>
+  <li>Approved Requests: <span th:text="${approvedRequests}"></span></li>
+  <li>Rejected Requests: <span th:text="${rejectedRequests}"></span></li>
+  <li>Pending Requests: <span th:text="${pendingRequests}"></span></li>
+</ul>
+
+<h3>Low-Stock Materials</h3>
+<ul>
+  <li th:each="m : ${lowStockMaterials}" th:text="${m.name + ' (' + m.stockQuantity + ')' }"></li>
+</ul>
+
+<p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+</body>
+</html>

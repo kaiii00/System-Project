@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Worker Dashboard</title>
+</head>
+<body>
+<h2>Welcome, Worker!</h2>
+<ul>
+    <li><a th:href="@{/worker/request/form}">Request Material</a></li>
+    <li><a th:href="@{/worker/request/my}">View My Requests</a></li>
+
+    <li><a th:href="@{/logout}">Logout</a></li>
+</ul>
+</body>
+</html>

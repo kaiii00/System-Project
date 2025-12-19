@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Pending Requests</title>
+</head>
+<body>
+<h2>Pending Requests</h2>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Worker</th>
+        <th>Material</th>
+        <th>Quantity</th>
+        <th>Requested At</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${requests}">
+        <td th:text="${r.worker.username}"></td>
+        <td th:text="${r.material.name}"></td>
+        <td th:text="${r.quantity}"></td>
+        <td th:text="${#temporals.format(r.requestedAt, 'yyyy-MM-dd HH:mm')}"></td>
+
+        <td>
+            <form th:action="@{/admin/requests/approve/{id}(id=${r.id})}" method="post" style="display:inline">
+                <button type="submit">Approve</button>
+            </form>
+            <form th:action="@{/admin/requests/reject/{id}(id=${r.id})}" method="post" style="display:inline">
+                <button type="submit">Reject</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+</body>
+</html>

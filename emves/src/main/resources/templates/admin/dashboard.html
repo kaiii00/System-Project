@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+<h2>Welcome, Admin!</h2>
+<ul>
+    <li><a th:href="@{/admin/requests}">Pending Requests</a></li>
+    <li><a th:href="@{/admin/materials}">Manage Inventory</a></li>
+    <li><a th:href="@{/admin/logs}">View Logs</a></li>
+    <li><a th:href="@{/logout}">Logout</a></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Request Material</title>
+</head>
+<body>
+<h2>Request Material</h2>
+
+<!-- Display error/success messages -->
+<div th:if="${error}" style="color:red;" th:text="${error}"></div>
+<div th:if="${success}" style="color:green;" th:text="${success}"></div>
+
+<form th:action="@{/worker/request/form}" method="post">
+    <div>
+        <label>Material:</label>
+        <select name="materialId" required>
+            <option th:each="m : ${materials}" th:value="${m.id}" th:text="${m.name}"></option>
+        </select>
+    </div>
+    <div>
+        <label>Quantity:</label>
+        <input type="number" name="quantity" min="1" required />
+    </div>
+    <div>
+        <button type="submit">Submit Request</button>
+    </div>
+</form>
+
+<p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+</body>
+</html>

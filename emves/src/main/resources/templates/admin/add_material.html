@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Material</title>
+</head>
+<body>
+<h2>Add New Material</h2>
+
+<form th:action="@{/admin/materials/add}" th:object="${material}" method="post">
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" required/><br/><br/>
+
+    <label>Description:</label>
+    <input type="text" th:field="*{description}"/><br/><br/>
+
+    <label>Unit:</label>
+    <input type="text" th:field="*{unit}" required/><br/><br/>
+
+    <label>Stock Quantity:</label>
+    <input type="number" th:field="*{stockQuantity}" min="0" required/><br/><br/>
+
+    <label>Minimum Stock:</label>
+    <input type="number" th:field="*{minimumStock}" min="0" required/><br/><br/>
+
+    <button type="submit">Add Material</button>
+</form>
+
+<p><a th:href="@{/admin/materials}">Back to Materials</a></p>
+</body>
+</html>

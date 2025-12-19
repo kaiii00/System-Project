@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inventory Management</title>
+</head>
+<body>
+<h2>Inventory Management</h2>
+
+<p>
+    <a th:href="@{/admin/materials/add}">Add New Material</a>
+</p>
+
+<h3>All Materials</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Unit</th>
+        <th>Stock Quantity</th>
+        <th>Minimum Stock</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="m : ${materials}">
+        <td th:text="${m.name}"></td>
+        <td th:text="${m.description}"></td>
+        <td th:text="${m.unit}"></td>
+        <td th:text="${m.stockQuantity}"></td>
+        <td th:text="${m.minimumStock}"></td>
+        <td>
+            <a th:href="@{/admin/materials/edit/{id}(id=${m.id})}">Edit</a>
+            |
+            <form th:action="@{/admin/materials/delete/{id}(id=${m.id})}" method="post" style="display:inline">
+                <button type="submit" onclick="return confirm('Are you sure you want to delete this material?');">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Low Stock Items</h3>
+<ul>
+    <li th:each="m : ${lowStock}" th:text="${m.name + ' (' + m.stockQuantity + ')' }"></li>
+</ul>
+
+<p><a th:href="@{/dashboard}">Back to Dashboard</a></p>
+</body>
+</html>
